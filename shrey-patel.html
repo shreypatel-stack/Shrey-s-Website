@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shrey Patel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── THEME TOKENS ──────────────────────────── */
+    :root {
+      --text:       #1C1712;
+      --text2:      #3A2E22;
+      --text3:      #6E5E4C;
+      --gold:       #876A25;
+      --gold-l:     #A8852E;
+      --gold-dim:   rgba(135,106,37,0.09);
+      --gold-line:  rgba(135,106,37,0.22);
+      --border:     rgba(28,23,18,0.10);
+      --shadow:     0 2px 24px rgba(28,23,18,0.07);
+      /* section palette — day */
+      --s-cream:    #F5F0E6;
+      --s-parchment:#EDE5CF;
+      --s-sand:     #E7DDCA;
+      --s-linen:    #F1EBDF;
+      --s-tobacco:  #E2D8C4;
+      --s-warm:     #EBE2D2;
+      /* derived surface / card tones (15% darker than section bg) */
+      --bg2:        #EEE8D8;
+      --bg3:        #E6DFCC;
+    }
+
+    [data-theme="dark"] {
+      --text:       #F6F0E2;
+      --text2:      #D4C9B8;
+      --text3:      #BDB0A4;
+      --gold:       #C4A44A;
+      --gold-l:     #D9BB65;
+      --gold-dim:   rgba(196,164,74,0.16);
+      --gold-line:  rgba(196,164,74,0.32);
+      --border:     rgba(240,234,216,0.15);
+      --shadow:     0 2px 32px rgba(0,0,0,0.5);
+      /* section palette — night (deep navy / forest green alternating) */
+      --s-cream:    #0D1728;
+      --s-parchment:#0B1814;
+      --s-sand:     #0C1525;
+      --s-linen:    #0A1712;
+      --s-tobacco:  #0F1830;
+      --s-warm:     #0C1815;
+      --bg2:        #142038;
+      --bg3:        #122A20;
+    }
+
+    /* per-section background assignments */
+    [data-bg="cream"]     { background: var(--s-cream); }
+    [data-bg="parchment"] { background: var(--s-parchment); }
+    [data-bg="sand"]      { background: var(--s-sand); }
+    [data-bg="linen"]     { background: var(--s-linen); }
+    [data-bg="tobacco"]   { background: var(--s-tobacco); }
+    [data-bg="warm"]      { background: var(--s-warm); }
+
+    /* nav adapts to the active section colour */
+    [data-theme="light"] nav.scrolled { background: rgba(245,240,230,0.96); }
+    [data-theme="dark"]  nav.scrolled { background: rgba(7,12,24,0.97); }
+
+    /* ── BASE ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--s-cream);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19.5px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* smooth colour transitions on all themed elements */
+    body, [data-bg], nav, .sidebar-card, .model-card, .pursuit, .edu-row,
+    .cert-pill, .tag, .btn, #progress {
+      transition: background-color 0.9s cubic-bezier(0.4,0,0.2,1), color 0.6s ease,
+                  border-color 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    /* ── SCROLL PROGRESS ───────────────────────── */
+    #progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      background: var(--gold-l);
+      width: 0%;
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* ── NAV ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 22px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: var(--nav-bg);
+      box-shadow: var(--shadow);
+      padding: 16px 52px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 36px; }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+
+    .nav-links a {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text3);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .theme-toggle {
+      width: 32px; height: 32px;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text3);
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+    .theme-toggle:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── FADE-IN ANIMATION ─────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.75s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── HERO ──────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 52px 100px;
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-frame {
+      position: relative;
+      padding: 68px 72px;
+      border: 1px solid var(--gold-line);
+      max-width: 780px;
+      width: 100%;
+      text-align: center;
+    }
+    .hfc {
+      position: absolute;
+      width: 20px; height: 20px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .hfc.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .hfc.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .hfc.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .hfc.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    .hero-overline {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4.5rem, 10vw, 8.5rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 44px;
+    }
+    .hero-name em { font-style: italic; }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.28rem;
+      font-weight: 300;
+      color: var(--text2);
+      max-width: 560px;
+      line-height: 1.75;
+      margin: 0 auto 52px;
+    }
+
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.696rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 15px 34px;
+      border: 1px solid var(--border);
+      color: var(--text2);
+      background: transparent;
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+    .btn-primary { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+    .btn-primary:hover { background: rgba(135,106,37,0.17); }
+
+    [data-theme="dark"] .btn-primary { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+    [data-theme="dark"] .btn-primary:hover { background: rgba(184,146,58,0.22); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px; left: 52px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text3);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.648rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll-line {
+      width: 40px; height: 1px;
+      background: var(--gold-line);
+      animation: linePulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes linePulse {
+      0%, 100% { opacity: 0.4; width: 40px; }
+      50% { opacity: 1; width: 56px; }
+    }
+
+    /* ── SECTION WRAPPER ───────────────────────── */
+    /* ── SECTION TRANSITIONS ───────────────────── */
+    /* Sections each carry their own bg; the body colour
+       is interpolated between them via JS scroll tracking.
+       The section itself clips the gradient "merge" zone. */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 80px 52px;
+      border-top: none;
+      position: relative;
+    }
+
+    /* full-bleed wrapper so each section bg extends edge-to-edge */
+    [data-bg] {
+      position: relative;
+    }
+
+    /* soft gradient at the very top of each section to blend
+       into the previous section's colour */
+    [data-bg]::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .section:first-of-type { border-top: none; }
+
+    .s-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .s-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 52px;
+    }
+    .s-title em { font-style: italic; }
+
+    /* ── ABOUT ─────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 72px;
+    }
+
+    .about-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.68;
+      margin-bottom: 24px;
+    }
+
+    .about-p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text2);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+    .about-p strong { color: var(--text); font-weight: 500; }
+
+    .about-sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+    .sidebar-card {
+      padding: 22px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.04);
+      transition: background 0.4s, border-color 0.4s;
+    }
+    [data-theme="dark"] .sidebar-card { background: rgba(255,255,255,0.04); }
+
+    .sc-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .sc-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--text2);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .tag {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text3);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      background: transparent;
+      transition: all 0.25s;
+    }
+    .tag:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── EXPERIENCE ────────────────────────────── */
+    .exp-category {
+      margin-bottom: 72px;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-category:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .exp-cat-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 36px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 44px;
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .exp-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .exp-meta {}
+
+    .exp-dates {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .exp-co {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .exp-co-logo {
+      width: 20px; height: 20px;
+      border-radius: 3px;
+      object-fit: contain;
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+
+    .exp-co-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text2);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    .exp-co-name:hover { color: var(--gold); }
+
+    .exp-loc {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--text3);
+      margin-top: 4px;
+    }
+
+    .exp-content {}
+
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .exp-bullets li {
+      font-size: 1.164rem;
+      font-weight: 300;
+      color: var(--text2);
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.72;
+    }
+    .exp-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 12px;
+      width: 7px; height: 1px;
+      background: var(--gold);
+    }
+
+    /* ── MODELS ────────────────────────────────── */
+    .models-lead {
+      font-size: 1rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text2);
+      max-width: 580px;
+      line-height: 1.78;
+      margin-bottom: 48px;
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+
+    .model-card {
+      background: var(--s-cream);
+      border: 1px solid var(--border);
+      padding: 32px 28px;
+      transition: background 0.3s, border-color 0.3s, transform 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 210px;
+      position: relative;
+    }
+    .model-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      transform-origin: left;
+    }
+    .model-card:hover { background: var(--s-linen); border-color: var(--gold-line); transform: translateY(-2px); }
+    [data-theme="dark"] .model-card { background: var(--bg2); border-color: var(--border); }
+    [data-theme="dark"] .model-card:hover { background: var(--bg3); border-color: var(--gold-line); }
+    .model-card:hover::after { transform: scaleX(1); }
+
+    .mc-type {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-l);
+      margin-bottom: 12px;
+    }
+
+    .mc-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .mc-desc {
+      font-size: 1.104rem;
+      font-weight: 400;
+      color: var(--text2);
+      line-height: 1.65;
+    }
+
+    .mc-add {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-top: 18px;
+    }
+
+    /* ── WORK FILE CARDS ───────────────────────── */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+
+    .work-file-card {
+      background: var(--s-cream);
+      border: 1px solid var(--border);
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 230px;
+      position: relative;
+      transition: background 0.3s, border-color 0.3s, transform 0.25s;
+    }
+    .work-file-card:hover { background: var(--s-linen); border-color: var(--gold-line); transform: translateY(-2px); }
+    [data-theme="dark"] .work-file-card { background: var(--bg2); border-color: var(--border); }
+    [data-theme="dark"] .work-file-card:hover { background: var(--bg3); border-color: var(--gold-line); }
+
+    .wfc-type {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-l);
+      margin-bottom: 12px;
+    }
+
+    .wfc-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .wfc-desc {
+      font-size: 1.104rem;
+      font-weight: 400;
+      color: var(--text2);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .wfc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .wfc-meta {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+
+    .wfc-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid var(--gold-line);
+      transition: background 0.2s, color 0.2s;
+    }
+    .wfc-download:hover { background: var(--gold-dim); color: var(--gold-l); }
+    .wfc-download svg { width: 13px; height: 13px; }
+
+    .wfc-coming {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text3);
+      font-style: italic;
+    }
+
+    /* ── BOOK PLACEHOLDER ──────────────────────── */
+    .book-placeholder {
+      width: 100%;
+      aspect-ratio: 2/3;
+      background: linear-gradient(160deg, var(--s-parchment) 0%, var(--s-tobacco) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border: 1px solid var(--gold-line);
+    }
+    .bph-inner { text-align: center; }
+    .bph-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.864rem;
+      font-weight: 500;
+      color: var(--gold);
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+    .bph-author {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.744rem;
+      font-style: italic;
+      color: var(--text3);
+    }
+
+    /* ── FILE PREVIEW MODAL ───────────────────── */
+    .file-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 600;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .file-modal.open { display: flex; }
+    .file-modal-box {
+      width: min(94vw, 1020px);
+      height: min(90vh, 900px);
+      display: flex;
+      flex-direction: column;
+      background: var(--s-cream);
+      border: 1px solid var(--border);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    [data-theme="dark"] .file-modal-box { background: var(--s-parchment); }
+    .file-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      gap: 16px;
+    }
+    .file-modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.14rem;
+      font-weight: 500;
+      color: var(--text);
+      flex: 1;
+    }
+    .file-modal-type {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.624rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-l);
+      margin-right: 4px;
+    }
+    .file-modal-close {
+      background: none;
+      border: 1px solid var(--border);
+      width: 34px; height: 34px;
+      cursor: pointer;
+      color: var(--text2);
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .file-modal-close:hover { border-color: var(--gold); color: var(--gold); }
+    .file-modal-frame {
+      flex: 1;
+      border: none;
+      width: 100%;
+      background: #fff;
+      display: block;
+    }
+
+    /* ── WORK CARD PREVIEW BUTTON ───────────── */
+    .wfc-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text2);
+      background: none;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .wfc-preview:hover { border-color: var(--gold-line); color: var(--gold); background: var(--gold-dim); }
+    .wfc-actions { display: flex; gap: 8px; align-items: center; }
+
+    /* ── VINYL SECTION ─────────────────────────── */
+    .vinyl-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .record-card {
+      position: relative;
+      cursor: default;
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .record-card:hover { transform: translateY(-4px) scale(1.03); }
+
+    /* Circular wrapper */
+    .vinyl-disc-wrap {
+      width: 100%;
+      aspect-ratio: 1;
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.38);
+      transition: box-shadow 0.4s ease;
+    }
+    .record-card:hover .vinyl-disc-wrap { box-shadow: 0 8px 28px rgba(0,0,0,0.52); }
+    [data-theme="light"] .vinyl-disc-wrap { box-shadow: 0 4px 16px rgba(0,0,0,0.22); }
+    [data-theme="light"] .record-card:hover .vinyl-disc-wrap { box-shadow: 0 8px 24px rgba(0,0,0,0.32); }
+
+    /* Vinyl record face */
+    .vinyl-disc {
+      width: 100%;
+      height: 100%;
+      background: #0f0f0f;
+      position: relative;
+    }
+
+    /* Groove rings */
+    .vinyl-disc::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-radial-gradient(
+        circle at 50% 50%,
+        transparent 12%,
+        rgba(255,255,255,0.013) 12.5%,
+        transparent 13%
+      );
+    }
+
+    /* Cover art loaded dynamically */
+    .vinyl-cover {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    .vinyl-cover.loaded { opacity: 1; }
+
+    /* Center label */
+    .vinyl-label {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30%; height: 30%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(178,142,48,0.28) 0%, rgba(70,52,12,0.15) 100%);
+      border: 1px solid rgba(178,142,48,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 8;
+      transition: opacity 0.4s ease;
+    }
+    .vinyl-cover.loaded ~ .vinyl-label { opacity: 0; }
+
+    .vinyl-hole {
+      width: 22%; height: 22%;
+      border-radius: 50%;
+      background: #0a0a0a;
+    }
+
+    /* Hover overlay */
+    .record-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(6,4,2,0.68);
+      border-radius: 2px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 22%;
+      z-index: 20;
+    }
+    .record-card:hover .record-overlay { opacity: 1; }
+
+    .record-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.864rem;
+      font-weight: 500;
+      color: #F0EAD8;
+      line-height: 1.25;
+      margin-bottom: 2px;
+      text-align: center;
+      padding: 0 18%;
+    }
+    .record-artist {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.744rem;
+      font-style: italic;
+      color: rgba(240,234,216,0.62);
+      text-align: center;
+    }
+
+    /* Badge floats above the disc */
+    .record-badge {
+      position: absolute;
+      top: 4px; right: 4px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.528rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      z-index: 30;
+    }
+
+    .badge-owned { background: var(--gold); color: #08070500; }
+    [data-theme="light"] .badge-owned { background: var(--gold); color: #F5F0E6; }
+    .badge-grail { background: rgba(8,7,5,0.7); color: #D4AC52; border: 1px solid rgba(212,172,82,0.4); }
+    [data-theme="light"] .badge-grail { background: rgba(245,240,230,0.85); color: var(--gold); border: 1px solid var(--gold-line); }
+
+    /* ── BOOKS ─────────────────────────────────── */
+    .books-container {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .books-cat-row {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,4fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .book-cat-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--gold-line);
+      margin-bottom: 13px;
+    }
+    .book-shelf {
+      display: grid;
+      gap: 14px;
+    }
+
+    .book-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), box-shadow 0.4s ease;
+      cursor: default;
+    }
+    .book-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,0.18); }
+
+    .book-img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      object-fit: cover;
+      display: block;
+      background: var(--bg3);
+    }
+
+    .book-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,7,5,0.9) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px;
+    }
+    .book-card:hover .book-overlay { opacity: 1; }
+
+    .book-title-hover {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #F0EAD8;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .book-author-hover {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      font-style: italic;
+      color: rgba(240,234,216,0.65);
+    }
+
+    /* ── SPORT ICONS ───────────────────────────── */
+    .pursuits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-top: 8px;
+    }
+
+    .pursuit {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 28px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.04);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .pursuit:hover { border-color: var(--gold-line); background: rgba(0,0,0,0.08); }
+    [data-theme="dark"] .pursuit { background: rgba(255,255,255,0.04); }
+    [data-theme="dark"] .pursuit:hover { background: rgba(255,255,255,0.07); }
+
+    .pursuit-icon {
+      width: 38px; height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    .pursuit-icon svg { width: 28px; height: 28px; }
+
+    .pursuit-text {}
+
+    .pursuit-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .pursuit-desc {
+      font-size: 1.116rem;
+      font-weight: 300;
+      color: var(--text2);
+      line-height: 1.7;
+    }
+
+    /* ── EDUCATION ─────────────────────────────── */
+    .edu-list { display: flex; flex-direction: column; }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 36px;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .edu-row:first-child { border-top: 1px solid var(--border); }
+    .edu-row:hover { background: var(--bg2); margin: 0 -8px; padding-left: 8px; padding-right: 8px; }
+
+    .edu-main {}
+    .edu-inst {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .edu-qual { font-size: 1.14rem; font-weight: 300; color: var(--text2); margin-bottom: 6px; }
+    .edu-mods {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.648rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.75;
+    }
+    .edu-period {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.672rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text3);
+      white-space: nowrap;
+      padding-top: 4px;
+    }
+
+    .cert-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 44px; }
+
+    .cert-pill {
+      padding: 14px 22px;
+      border: 1px solid var(--gold-line);
+      background: var(--gold-dim);
+      transition: background 0.3s;
+    }
+    .cert-pill:hover { background: rgba(135,106,37,0.16); }
+
+    .cert-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.14rem;
+      font-weight: 500;
+      color: var(--gold-l);
+      margin-bottom: 2px;
+    }
+    .cert-sub {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+
+    /* ── CONTACT ───────────────────────────────── */
+    .contact-inner { max-width: 600px; }
+
+    .contact-line {
+      font-size: 1.05rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text2);
+      margin-bottom: 44px;
+      line-height: 1.7;
+    }
+
+    .contact-icons-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+
+    .contact-icon-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text2);
+      transition: color 0.25s;
+    }
+    .contact-icon-link:hover { color: var(--gold); }
+
+    .contact-icon-wrap {
+      width: 42px; height: 42px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .contact-icon-wrap svg { width: 18px; height: 18px; }
+    .contact-icon-link:hover .contact-icon-wrap {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .contact-icon-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .cv-download-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 32px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.03);
+      flex-wrap: wrap;
+    }
+    [data-theme="dark"] .cv-download-block { background: rgba(255,255,255,0.04); }
+
+    .cv-download-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .cv-download-sub {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.696rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+    .cv-download-btn { display: flex; align-items: center; white-space: nowrap; }
+
+    /* ── FOOTER ────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.7s, border-color 0.5s;
+    }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.056rem;
+      letter-spacing: 0.06em;
+      color: var(--text3);
+    }
+
+    .footer-right-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-icon {
+      color: var(--text3);
+      opacity: 0.6;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      transition: opacity 0.25s, color 0.25s;
+    }
+    .footer-icon:hover { opacity: 1; color: var(--gold); }
+
+    .footer-r {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.624rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text3);
+      opacity: 0.5;
+    }
+
+    /* ── SECTION DIVIDER TEXT ──────────────────── */
+    .section-sub-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.624rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 32px;
+      margin-top: 56px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-sub-label:first-of-type { margin-top: 0; }
+
+    /* ── RESPONSIVE ────────────────────────────── */
+    @media (max-width: 820px) {
+      nav { padding: 18px 24px; }
+      nav.scrolled { padding: 14px 24px; }
+      .nav-links { gap: 18px; }
+      #hero { padding: 120px 24px 80px; }
+      .section { padding: 72px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .exp-item { grid-template-columns: 1fr; gap: 12px; }
+      .models-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .research-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .vinyl-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      .books-cat-row { grid-template-columns: 1fr; }
+      .book-shelf[style] { grid-template-columns: repeat(2, 1fr) !important; }
+      .research-grid { grid-template-columns: 1fr 1fr; }
+      .pursuits-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 10px; text-align: center; }
+    }
+
+    @media (max-width: 500px) {
+      .models-grid { grid-template-columns: 1fr; gap: 10px; }
+      .research-grid { grid-template-columns: 1fr; gap: 10px; }
+      .vinyl-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .book-shelf[style] { grid-template-columns: repeat(2, 1fr) !important; }
+      .research-grid { grid-template-columns: 1fr; }
+      .hero-name { font-size: 3.4rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="progress"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#hero" class="nav-logo">S · P</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#models">Models</a></li>
+        <li><a href="#personal">Beyond</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9790;</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div id="hero" data-bg="cream">
+    <div class="hero-frame reveal">
+      <span class="hfc tl"></span><span class="hfc tr"></span>
+      <span class="hfc bl"></span><span class="hfc br"></span>
+      <p class="hero-overline">London · Investment · Private Markets · Institutional Sales</p>
+      <h1 class="hero-name">Shrey<br><em>Patel</em></h1>
+      <p class="hero-sub">Investment analyst with institutional private markets experience. My work spans alternative investment research, fund analysis, and institutional client coverage across private equity, credit, infrastructure, and public markets. I build conviction, develop analytical frameworks, and operate at the intersection of capital, technology, and market structure.</p>
+      <div class="hero-ctas" style="justify-content:center;">
+        <button onclick="openFileModal('Shrey_Patel_CV_Financial_Markets.pdf','Curriculum Vitae — Shrey Patel')" class="btn btn-primary">View CV</button>
+        <a href="https://www.linkedin.com/in/shrey-patel-5a4296223" target="_blank" class="btn">LinkedIn ↗</a>
+        <a href="#work" class="btn">View Work</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section reveal" id="about" data-bg="parchment">
+    <p class="s-label">About</p>
+    <h2 class="s-title">Conviction across<br><em>the capital structure.</em></h2>
+    <div class="about-grid">
+      <div>
+        <p class="about-lead">I am drawn to capital allocation in all its forms — from institutional fund analysis and alternative investments to structured credit, leveraged buyouts, and the market dynamics that connect public and private markets.</p>
+        <p class="about-p">My career spans <strong>institutional investment research</strong> at Greenlight Capital Re Innovations — the venture and strategic investments arm of Greenlight Capital, David Einhorn's hedge fund — <strong>commercial strategy</strong> at Wellx, and <strong>institutional FX markets</strong> at Integral. Across each I have built models, formed theses, and worked under genuine pressure to be right.</p>
+        <p class="about-p">I actively <strong>trade equities and commodities</strong>, with a focus on gold and gold mining stocks, energy, and technology. I follow both public and private markets closely and find the interplay between the two — how sentiment, capital flows, and macro positioning shape valuations across the capital structure — genuinely compelling.</p>
+        <p class="about-p">A <strong>CFA and CAIA Level 1 candidate by scholarship</strong> — CAIA being the Chartered Alternative Investment Analyst designation. I hold particular interest in private equity, alternative credit, infrastructure, and applied AI in financial services.</p>
+      </div>
+      <div class="about-sidebar">
+        <div class="sidebar-card">
+          <div class="sc-label">Focus Areas</div>
+          <div class="sc-value">Alternative Investments · Private Credit · Infrastructure · Institutional Sales</div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sc-label">Markets Followed</div>
+          <div class="sc-value">Gold &amp; Gold Mining · Energy · Tech Equities · FX · Private Markets · Applied AI</div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sc-label">Toolkit</div>
+          <div class="tags">
+            <span class="tag">LBO Modelling</span>
+            <span class="tag">APV / DCF</span>
+            <span class="tag">PE Waterfall</span>
+            <span class="tag">Due Diligence</span>
+            <span class="tag">Deal Sourcing</span>
+            <span class="tag">Commodities</span>
+            <span class="tag">PitchBook</span>
+            <span class="tag">S&amp;P Cap IQ</span>
+            <span class="tag">Preqin</span>
+            <span class="tag">DataRobot</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section reveal" id="experience" data-bg="sand">
+    <p class="s-label">Experience</p>
+    <h2 class="s-title">The full record.</h2>
+
+    <!-- Private Markets -->
+    <div class="exp-category">
+      <div class="exp-cat-label">Private Markets &amp; Investment</div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-dates">Jun 2023 – Sept 2025</div>
+          <div class="exp-co">
+            <img class="exp-co-logo" src="https://logo.clearbit.com/greenlightcapitalre.com" onerror="this.style.display='none'" alt="" />
+            <a href="https://www.greenlightcapitalre.com" target="_blank" class="exp-co-name">Greenlight Capital Re Innovations</a>
+          </div>
+          <div class="exp-loc">London</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Investment Analyst</div>
+          <ul class="exp-bullets">
+            <li>Conducted institutional-quality due diligence on investment opportunities across the Insurtech and fintech landscape for an investment committee backed by Greenlight Capital — evaluating business models, unit economics, competitive positioning, and financial performance.</li>
+            <li>Monitored and analysed a portfolio of 50+ companies on behalf of an institutional investor, maintaining structured databases covering investment metrics, underwriting performance, and claims analytics, with regular IC-level performance updates and flag reports for senior leadership.</li>
+            <li>Produced investment memos and research reports synthesising developments across private markets, insurtech, and reinsurance for the executive team, under the investment philosophy of Greenlight Capital.</li>
+            <li>Built analytical models and data visualisations in Excel, DataRobot, PitchBook, and S&amp;P Capital IQ to support investment decisions and portfolio oversight.</li>
+            <li>Developed and presented an AI-driven catastrophe bond framework to the Lloyd's executive team through the Futureminds programme.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal reveal-delay-1">
+        <div class="exp-meta">
+          <div class="exp-dates">Sept 2022 – Oct 2022</div>
+          <div class="exp-co">
+            <img class="exp-co-logo" src="https://logo.clearbit.com/jpmorgan.com" onerror="this.style.display='none'" alt="" />
+            <a href="https://www.jpmorgan.com" target="_blank" class="exp-co-name">J.P. Morgan</a>
+          </div>
+          <div class="exp-loc">Virtual Programme</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Financial Analyst, Virtual Internship</div>
+          <ul class="exp-bullets">
+            <li>Built a full DCF valuation model for a beverage sector M&amp;A target — projecting revenue growth, EBITDA margins, capex, and terminal value — producing an investment recommendation with sensitivity analysis across bull, base, and bear scenarios.</li>
+            <li>Gained structured exposure to investment banking deal workflows: mandate initiation, target screening, financial modelling, and investment committee presentation, grounded in J.P. Morgan's M&amp;A advisory methodology.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal reveal-delay-2">
+        <div class="exp-meta">
+          <div class="exp-dates">Oct 2022</div>
+          <div class="exp-co">
+            <img class="exp-co-logo" src="https://logo.clearbit.com/citi.com" onerror="this.style.display='none'" alt="" />
+            <a href="https://www.citi.com" target="_blank" class="exp-co-name">Citi</a>
+          </div>
+          <div class="exp-loc">Virtual Programme</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Financial Analyst, Virtual Internship</div>
+          <ul class="exp-bullets">
+            <li>Constructed institutional-grade peer benchmarking analyses across comparable company sets, computing leverage, profitability, and valuation ratios to assess relative performance and build a structured trading comparables framework.</li>
+            <li>Developed analytical fluency in reading and interpreting financial statements across industries, applying Citi's equity research methodology to identify sector leaders and laggards from first principles.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Venture & Strategy -->
+    <div class="exp-category">
+      <div class="exp-cat-label">Venture &amp; Early-Stage Strategy</div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-dates">Jul 2025 – Present</div>
+          <div class="exp-co">
+            <img class="exp-co-logo" src="https://logo.clearbit.com/wellx.ai" onerror="this.style.display='none'" alt="" />
+            <a href="https://www.wellx.ai" target="_blank" class="exp-co-name">Wellx</a>
+          </div>
+          <div class="exp-loc">London</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Founders' &amp; Strategy Associate</div>
+          <ul class="exp-bullets">
+            <li>Drove the Series A fundraising process end-to-end, managing a pipeline of VC and strategic investors, structuring diligence materials, and maintaining momentum across parallel investor conversations.</li>
+            <li>Constructed financial models, pitch decks, and a full data room to communicate Wellx's growth story, competitive moat, and market opportunity across new insurtech verticals.</li>
+            <li>Led white-space and market sizing analysis across multiple geographies, directly shaping the capital allocation strategy and geographic focus of the fundraise.</li>
+            <li>Developed the strategic roadmap, translating complex operational and financial data into board-ready narratives and investor-facing KPI dashboards.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Financial Markets -->
+    <div class="exp-category">
+      <div class="exp-cat-label">Institutional Financial Markets</div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-dates">Apr 2026 – Present</div>
+          <div class="exp-co">
+            <img class="exp-co-logo" src="https://logo.clearbit.com/integral.com" onerror="this.style.display='none'" alt="" />
+            <a href="https://www.integral.com" target="_blank" class="exp-co-name">Integral</a>
+          </div>
+          <div class="exp-loc">London</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Sales Development Representative</div>
+          <ul class="exp-bullets">
+            <li>Mapping the institutional financial services landscape across EMEA, engaging banks, brokers, asset managers, and crypto trading firms for Integral's FX SaaS platform which processes billions in daily trading volume.</li>
+            <li>Covering <strong>PrimeOne</strong> — Integral's institutional crypto prime brokerage solution — prospecting digital asset exchanges, crypto market makers, and crypto brokers across EMEA requiring institutional-grade FX and crypto execution infrastructure.</li>
+            <li>Engaging senior decision-makers including Heads of eFX, Treasury, and Trading Technology at leading global financial institutions, building a broad professional network across the sector.</li>
+            <li>Applying MEDDPICC qualification frameworks to assess strategic fit and commercial opportunity, contributing market intelligence and competitive analysis to sales and strategy teams.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Earlier Career -->
+    <div class="exp-category">
+      <div class="exp-cat-label">Earlier Career</div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-dates">Jul 2022 – Aug 2024</div>
+          <div class="exp-co">
+            <img class="exp-co-logo" src="https://logo.clearbit.com/davidlloyd.co.uk" onerror="this.style.display='none'" alt="" />
+            <a href="https://www.davidlloyd.co.uk" target="_blank" class="exp-co-name">David Lloyd</a>
+          </div>
+          <div class="exp-loc">Cricklewood Lane, London</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Executive Sous Chef</div>
+          <ul class="exp-bullets">
+            <li>Managed daily kitchen operations in a high-volume environment, overseeing logistics, quality control, and a team of junior staff to maintain service standards.</li>
+            <li>Led the team to achieve a 5-star health and safety certification through systematic process improvements and consistent team development.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal reveal-delay-1">
+        <div class="exp-meta">
+          <div class="exp-dates">Aug 2020</div>
+          <div class="exp-co">
+            <span class="exp-co-name">InvestIn</span>
+          </div>
+          <div class="exp-loc">London</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Young Investment Bankers Programme</div>
+          <ul class="exp-bullets">
+            <li>Participated in asset management and corporate merger simulations including EBITDA analysis, cash flow forecasting, and virtual trading.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section reveal" id="education" data-bg="linen">
+    <p class="s-label">Education</p>
+    <h2 class="s-title">The foundation.</h2>
+    <div class="edu-list">
+      <div class="edu-row">
+        <div class="edu-main">
+          <div class="edu-inst">Bayes Business School, City University London</div>
+          <div class="edu-qual">BSc (Hons) Finance &mdash; 2:1</div>
+          <div class="edu-mods">Private Equity &amp; Alternatives &nbsp;&middot;&nbsp; Corporate M&amp;A &nbsp;&middot;&nbsp; Fintech &nbsp;&middot;&nbsp; Shipping Economics</div>
+        </div>
+        <div class="edu-period">2021 &ndash; 2025</div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-main">
+          <div class="edu-inst">St Dominic's Sixth Form College</div>
+          <div class="edu-qual">A Levels: Mathematics (A) &nbsp;&middot;&nbsp; Physics (B) &nbsp;&middot;&nbsp; Economics (A)</div>
+        </div>
+        <div class="edu-period">2019 &ndash; 2021</div>
+      </div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-pill">
+        <div class="cert-name">CFA Level I</div>
+        <div class="cert-sub">Chartered Financial Analyst</div>
+        <div class="cert-sub">Candidate &nbsp;&middot;&nbsp; Scholarship Award</div>
+      </div>
+      <div class="cert-pill">
+        <div class="cert-name">CAIA Level I</div>
+        <div class="cert-sub">Chartered Alternative Investment Analyst</div>
+        <div class="cert-sub">Candidate &nbsp;&middot;&nbsp; Scholarship Award</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODELS -->
+  <div class="section reveal" id="models" data-bg="tobacco">
+    <p class="s-label">Work &amp; Research</p>
+    <h2 class="s-title">Selected work,<br><em>in practice.</em></h2>
+    <p class="models-lead">Investment research, financial models, and analytical frameworks built across private equity, alternative investments, and public markets. A selection of what I have produced.</p>
+
+    <!-- RESEARCH & ANALYSIS -->
+    <p class="section-sub-label" style="margin-top:0;">Investment Research &amp; Analysis</p>
+
+    <div class="research-grid">
+      <div class="work-file-card reveal">
+        <div>
+          <div class="wfc-type">Insurtech · FertilityTech · Series A</div>
+          <div class="wfc-name">Gaia IVF — Investment Memorandum</div>
+          <div class="wfc-desc">Full investment memo on Gaia's protection-fee IVF finance model. Covers market opportunity, competitive landscape, unit economics, investment thesis, and risk framework.</div>
+        </div>
+        <div class="wfc-footer">
+          <span class="wfc-meta">PDF · 5 pages</span>
+<div class="wfc-actions">
+            <button class="wfc-preview" onclick="openFileModal('Gaia_IVF_Investment_Memo.pdf','Gaia IVF — Investment Memorandum','PDF')">
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2.5 8a5.5 5.5 0 1111 0 5.5 5.5 0 01-11 0z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+              Preview
+            </button>
+            <a href="Gaia_IVF_Investment_Memo.pdf" download class="wfc-download">
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-file-card reveal reveal-delay-1">
+        <div>
+          <div class="wfc-type">HealthTech · UK Digital Health · Sector</div>
+          <div class="wfc-name">Digital Prescription Platforms — Sector Analysis</div>
+          <div class="wfc-desc">Deep-dive on the UK personalised wellness market: GLP-1, prescription skincare, and hair restoration. Covers 6 key players, 5 whitespace opportunities, and structural risk analysis.</div>
+        </div>
+        <div class="wfc-footer">
+          <span class="wfc-meta">PDF · 5 pages</span>
+<div class="wfc-actions">
+            <button class="wfc-preview" onclick="openFileModal('Digital_Health_Sector_Analysis.pdf','Digital Prescription Platforms — Sector Analysis','PDF')">
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2.5 8a5.5 5.5 0 1111 0 5.5 5.5 0 01-11 0z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+              Preview
+            </button>
+            <a href="Digital_Health_Sector_Analysis.pdf" download class="wfc-download">
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-file-card reveal reveal-delay-2">
+        <div>
+          <div class="wfc-type">Applied Research · Consulting</div>
+          <div class="wfc-name">KPMG Applied Research Project</div>
+          <div class="wfc-desc">Applied research project completed through KPMG. Details to follow — file to be added shortly.</div>
+        </div>
+        <div class="wfc-footer">
+          <span class="wfc-meta">Report</span>
+          <span class="wfc-coming">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINANCIAL MODELS -->
+    <p class="section-sub-label">Financial Models &amp; Academic Work</p>
+
+    <div class="models-grid">
+      <div class="model-card reveal">
+        <div>
+          <div class="mc-type">Private Equity · LBO</div>
+          <div class="mc-name">Leveraged Buyout — Gordon Williams Co.</div>
+          <div class="mc-desc">APV-based LBO with three valuation scenarios, equity bid analysis, debt schedule, and IRR/MOIC sensitivities. Buy recommendation at $1.175bn total bid.</div>
+        </div>
+        <div class="wfc-footer">
+          <span class="wfc-meta">PPTX · University</span>
+<div class="wfc-actions">
+            <button class="wfc-preview" onclick="openFileModal('LBO_Gordon_Williams_Study.pptx','LBO — Gordon Williams Co.','PPTX','LBO_Gordon_Williams_Study.pdf')">
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2.5 8a5.5 5.5 0 1111 0 5.5 5.5 0 01-11 0z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+              Preview
+            </button>
+            <a href="LBO_Gordon_Williams_Study.pptx" download class="wfc-download">
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="model-card reveal reveal-delay-1">
+        <div>
+          <div class="mc-type">Private Equity · APV Model · Excel</div>
+          <div class="mc-name">APV / LBO Financial Model — Gordon Williams Co.</div>
+          <div class="mc-desc">Full Excel workbook underlying the Gordon Williams LBO. APV valuation across three scenarios, integrated debt schedule, equity return waterfall, and IRR/MOIC sensitivity tables across entry multiple and exit assumptions.</div>
+        </div>
+        <div class="wfc-footer">
+          <span class="wfc-meta">XLSX · University</span>
+          <div class="wfc-actions">
+            <a href="APV_LBO_Model.xlsx" download class="wfc-download">
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="model-card reveal reveal-delay-1">
+        <div>
+          <div class="mc-type">M&amp;A · Event Study · Mining</div>
+          <div class="mc-name">Barrick Gold &amp; Randgold — M&amp;A Analysis</div>
+          <div class="mc-desc">Full M&amp;A analysis of the 2019 $6.1bn all-share merger. Event study (81-day window), CAPM abnormal returns, CAAR analysis, and 60-month long-run performance vs S&amp;P 500.</div>
+        </div>
+        <div class="wfc-footer">
+          <span class="wfc-meta">DOCX · University</span>
+<div class="wfc-actions">
+            <button class="wfc-preview" onclick="openFileModal('Barrick_Randgold_MA_Analysis.docx','Barrick Gold & Randgold — M&amp;A Analysis','DOCX','Barrick_Randgold_MA_Analysis.pdf')">
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2.5 8a5.5 5.5 0 1111 0 5.5 5.5 0 01-11 0z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+              Preview
+            </button>
+            <a href="Barrick_Randgold_MA_Analysis.docx" download class="wfc-download">
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="model-card reveal reveal-delay-2">
+        <div>
+          <div class="mc-type">Private Equity</div>
+          <div class="mc-name">PE Distribution Waterfall</div>
+          <div class="mc-desc">European and American waterfall structures, preferred return, catch-up provision, carry splits, and LP/GP distributions modelled dynamically across six deals with clawback analysis and IRR sensitivity table.</div>
+        </div>
+        <div class="wfc-footer">
+          <span class="wfc-meta">XLSX · Personal Template</span>
+          <div class="wfc-actions">
+            <a href="PE_Waterfall_Model.xlsx" download class="wfc-download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="model-card reveal reveal-delay-3">
+        <div>
+          <div class="mc-type">Venture Capital</div>
+          <div class="mc-name">VC Waterfall &amp; Liquidation Preference</div>
+          <div class="mc-desc">Cap table across Seed → A → B → C, liquidation preference waterfall (participating vs non-participating), exit scenario matrix across 10 exit values, and investor conversion point analysis.</div>
+        </div>
+        <div class="wfc-footer">
+          <span class="wfc-meta">XLSX · Personal Template</span>
+          <div class="wfc-actions">
+            <a href="VC_Waterfall_Model.xlsx" download class="wfc-download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="model-card reveal reveal-delay-1">
+        <div>
+          <div class="mc-type">Venture Capital</div>
+          <div class="mc-name">Liquidation Preference Stack</div>
+          <div class="mc-desc">Full cap table with participating and non-participating preferences, conversion analysis, and payout modelling across exit scenarios.</div>
+        </div>
+        <div class="wfc-footer">
+          <span class="wfc-meta">Excel Model</span>
+          <span class="wfc-coming">On request</span>
+        </div>
+      </div>
+
+      <div class="model-card reveal reveal-delay-2">
+        <div>
+          <div class="mc-type">Fundamentals · Personal Template</div>
+          <div class="mc-name">Three-Statement Financial Model</div>
+          <div class="mc-desc">Fully integrated P&amp;L, balance sheet, and cash flow — 5-year model with operating assumptions, working capital mechanics, debt schedule, and free cash flow bridge. Personal branded template.</div>
+        </div>
+        <div class="wfc-footer">
+          <span class="wfc-meta">XLSX · Personal Template</span>
+          <div class="wfc-actions">
+            <a href="Three_Statement_Model.xlsx" download class="wfc-download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="model-card reveal reveal-delay-3">
+        <div>
+          <div class="mc-type">Commodities</div>
+          <div class="mc-name">Commodity Pricing Analysis</div>
+          <div class="mc-desc">Spot and futures pricing frameworks, basis analysis, macro positioning overlays, and supply/demand scenario modelling.</div>
+        </div>
+        <div class="wfc-footer">
+          <span class="wfc-meta">Excel Model</span>
+          <span class="wfc-coming">On request</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAL -->
+  <div class="section reveal" id="personal" data-bg="warm">
+    <p class="s-label">Beyond the Brief</p>
+    <h2 class="s-title">The person<br><em>behind the work.</em></h2>
+
+    <!-- VINYL -->
+    <p class="section-sub-label">Vinyl Collection</p>
+
+    <div class="vinyl-grid">
+      <!-- OWNED -->
+      <div class="record-card reveal" id="album-0">
+        <div class="vinyl-disc-wrap">
+          <div class="vinyl-disc">
+            <div class="vinyl-cover" data-album="0"></div>
+            <div class="vinyl-label"><div class="vinyl-hole"></div></div>
+          </div>
+          <div class="record-overlay">
+            <div class="record-title">Kind of Blue</div>
+            <div class="record-artist">Miles Davis · 1959</div>
+          </div>
+        </div>
+        <span class="record-badge badge-owned">Owned</span>
+      </div>
+      <div class="record-card reveal reveal-delay-1" id="album-1">
+        <div class="vinyl-disc-wrap">
+          <div class="vinyl-disc">
+            <div class="vinyl-cover" data-album="1"></div>
+            <div class="vinyl-label"><div class="vinyl-hole"></div></div>
+          </div>
+          <div class="record-overlay">
+            <div class="record-title">In a Sentimental Mood</div>
+            <div class="record-artist">Ellington &amp; Coltrane · 1963</div>
+          </div>
+        </div>
+        <span class="record-badge badge-owned">Owned</span>
+      </div>
+      <div class="record-card reveal reveal-delay-2" id="album-2">
+        <div class="vinyl-disc-wrap">
+          <div class="vinyl-disc">
+            <div class="vinyl-cover" data-album="2"></div>
+            <div class="vinyl-label"><div class="vinyl-hole"></div></div>
+          </div>
+          <div class="record-overlay">
+            <div class="record-title">Chet Baker Sings</div>
+            <div class="record-artist">Chet Baker · 1954</div>
+          </div>
+        </div>
+        <span class="record-badge badge-grail">Holy Grail</span>
+      </div>
+
+      <!-- HOLY GRAILS -->
+      <div class="record-card reveal reveal-delay-3" id="album-3">
+        <div class="vinyl-disc-wrap">
+          <div class="vinyl-disc">
+            <div class="vinyl-cover" data-album="3"></div>
+            <div class="vinyl-label"><div class="vinyl-hole"></div></div>
+          </div>
+          <div class="record-overlay">
+            <div class="record-title">Diamond Life</div>
+            <div class="record-artist">Sade · 1984</div>
+          </div>
+        </div>
+        <span class="record-badge badge-grail">Holy Grail</span>
+      </div>
+      <div class="record-card reveal reveal-delay-4" id="album-4">
+        <div class="vinyl-disc-wrap">
+          <div class="vinyl-disc">
+            <div class="vinyl-cover" data-album="4"></div>
+            <div class="vinyl-label"><div class="vinyl-hole"></div></div>
+          </div>
+          <div class="record-overlay">
+            <div class="record-title">Rumours</div>
+            <div class="record-artist">Fleetwood Mac · 1977</div>
+          </div>
+        </div>
+        <span class="record-badge badge-owned">Owned</span>
+      </div>
+      <div class="record-card reveal" id="album-5">
+        <div class="vinyl-disc-wrap">
+          <div class="vinyl-disc">
+            <div class="vinyl-cover" data-album="5"></div>
+            <div class="vinyl-label"><div class="vinyl-hole"></div></div>
+          </div>
+          <div class="record-overlay">
+            <div class="record-title">Travelling Without Moving</div>
+            <div class="record-artist">Jamiroquai · 1996</div>
+          </div>
+        </div>
+        <span class="record-badge badge-grail">Holy Grail</span>
+      </div>
+      <div class="record-card reveal reveal-delay-1" id="album-6">
+        <div class="vinyl-disc-wrap">
+          <div class="vinyl-disc">
+            <div class="vinyl-cover" data-album="6"></div>
+            <div class="vinyl-label"><div class="vinyl-hole"></div></div>
+          </div>
+          <div class="record-overlay">
+            <div class="record-title">A Love Supreme</div>
+            <div class="record-artist">John Coltrane · 1965</div>
+          </div>
+        </div>
+        <span class="record-badge badge-grail">Holy Grail</span>
+      </div>
+      <div class="record-card reveal reveal-delay-2" id="album-7">
+        <div class="vinyl-disc-wrap">
+          <div class="vinyl-disc">
+            <div class="vinyl-cover" data-album="7"></div>
+            <div class="vinyl-label"><div class="vinyl-hole"></div></div>
+          </div>
+          <div class="record-overlay">
+            <div class="record-title">Thriller</div>
+            <div class="record-artist">Michael Jackson · 1982</div>
+          </div>
+        </div>
+        <span class="record-badge badge-owned">Owned</span>
+      </div>
+    </div>
+
+    <p style="font-family:'Cormorant Garamond',serif;font-size:0.9rem;font-weight:300;font-style:italic;color:var(--text3);margin-top:16px;">Original pressings. Sold on Discogs. The search for first editions requires the same patience as sourcing a good deal.</p>
+
+    <!-- BOOKS -->
+    <p class="section-sub-label" style="margin-top:60px;">Reading List</p>
+
+    <div class="books-container">
+
+      <!-- Finance, Wealth & Investing -->
+      <div class="book-category">
+        <div class="book-cat-label">Finance, Wealth &amp; Investing</div>
+        <div class="book-shelf" style="grid-template-columns: repeat(5, 1fr);">
+          <div class="book-card reveal">
+            <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9781939438027-L.jpg" data-isbn="9781939438027" alt="The Richest Man in Babylon" onerror="bookFallback(this,'The Richest Man in Babylon','George S. Clason')" />
+            <div class="book-overlay">
+              <div class="book-title-hover">The Richest Man in Babylon</div>
+              <div class="book-author-hover">George S. Clason</div>
+            </div>
+          </div>
+          <div class="book-card reveal reveal-delay-1">
+            <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9781585424337-L.jpg" data-isbn="9781585424337" alt="Think and Grow Rich" onerror="bookFallback(this,'Think and Grow Rich','Napoleon Hill')" />
+            <div class="book-overlay">
+              <div class="book-title-hover">Think and Grow Rich</div>
+              <div class="book-author-hover">Napoleon Hill</div>
+            </div>
+          </div>
+          <div class="book-card reveal reveal-delay-2">
+            <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9780743200400-L.jpg" data-isbn="9780743200400" alt="One Up On Wall Street" onerror="bookFallback(this,'One Up On Wall Street','Peter Lynch')" />
+            <div class="book-overlay">
+              <div class="book-title-hover">One Up On Wall Street</div>
+              <div class="book-author-hover">Peter Lynch</div>
+            </div>
+          </div>
+          <div class="book-card reveal reveal-delay-3">
+            <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9780060555665-L.jpg" data-isbn="9780060555665" alt="The Intelligent Investor" onerror="bookFallback(this,'The Intelligent Investor','Benjamin Graham')" />
+            <div class="book-overlay">
+              <div class="book-title-hover">The Intelligent Investor</div>
+              <div class="book-author-hover">Benjamin Graham</div>
+            </div>
+          </div>
+          <div class="book-card reveal reveal-delay-4">
+            <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg" data-isbn="9780857197689" alt="The Psychology of Money" onerror="bookFallback(this,'The Psychology of Money','Morgan Housel')" />
+            <div class="book-overlay">
+              <div class="book-title-hover">The Psychology of Money</div>
+              <div class="book-author-hover">Morgan Housel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Psychology + Habits side by side -->
+      <div class="books-cat-row">
+        <div class="book-category">
+          <div class="book-cat-label">Psychology &amp; Decision Making</div>
+          <div class="book-shelf" style="grid-template-columns: 1fr;">
+            <div class="book-card reveal">
+              <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg" data-isbn="9780374533557" alt="Thinking, Fast and Slow" onerror="bookFallback(this,'Thinking, Fast and Slow','Daniel Kahneman')" />
+              <div class="book-overlay">
+                <div class="book-title-hover">Thinking, Fast and Slow</div>
+                <div class="book-author-hover">Daniel Kahneman</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="book-category">
+          <div class="book-cat-label">Habits, Mindset &amp; Self-Development</div>
+          <div class="book-shelf" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="book-card reveal">
+              <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" data-isbn="9780735211292" alt="Atomic Habits" onerror="bookFallback(this,'Atomic Habits','James Clear')" />
+              <div class="book-overlay">
+                <div class="book-title-hover">Atomic Habits</div>
+                <div class="book-author-hover">James Clear</div>
+              </div>
+            </div>
+            <div class="book-card reveal reveal-delay-1">
+              <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9781982134488-L.jpg" data-isbn="9781982134488" alt="Think Like a Monk" onerror="bookFallback(this,'Think Like a Monk','Jay Shetty')" />
+              <div class="book-overlay">
+                <div class="book-title-hover">Think Like a Monk</div>
+                <div class="book-author-hover">Jay Shetty</div>
+              </div>
+            </div>
+            <div class="book-card reveal reveal-delay-2">
+              <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9781476740058-L.jpg" data-isbn="9781476740058" alt="The 7 Habits of Highly Effective People" onerror="bookFallback(this,'The 7 Habits of Highly Effective People','Stephen Covey')" />
+              <div class="book-overlay">
+                <div class="book-title-hover">The 7 Habits of Highly Effective People</div>
+                <div class="book-author-hover">Stephen Covey</div>
+              </div>
+            </div>
+            <div class="book-card reveal reveal-delay-3">
+              <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9781591847816-L.jpg" data-isbn="9781591847816" alt="Ego Is the Enemy" onerror="bookFallback(this,'Ego Is the Enemy','Ryan Holiday')" />
+              <div class="book-overlay">
+                <div class="book-title-hover">Ego Is the Enemy</div>
+                <div class="book-author-hover">Ryan Holiday</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategy, Influence & Power -->
+      <div class="book-category">
+        <div class="book-cat-label">Strategy, Influence &amp; Power</div>
+        <div class="book-shelf" style="grid-template-columns: repeat(3, 1fr); max-width: 60%;">
+          <div class="book-card reveal">
+            <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9781590302255-L.jpg" data-isbn="9781590302255" alt="The Art of War" onerror="bookFallback(this,'The Art of War','Sun Tzu')" />
+            <div class="book-overlay">
+              <div class="book-title-hover">The Art of War</div>
+              <div class="book-author-hover">Sun Tzu</div>
+            </div>
+          </div>
+          <div class="book-card reveal reveal-delay-1">
+            <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9780140280197-L.jpg" data-isbn="9780140280197" alt="The 48 Laws of Power" onerror="bookFallback(this,'The 48 Laws of Power','Robert Greene')" />
+            <div class="book-overlay">
+              <div class="book-title-hover">The 48 Laws of Power</div>
+              <div class="book-author-hover">Robert Greene</div>
+            </div>
+          </div>
+          <div class="book-card reveal reveal-delay-2">
+            <img class="book-img" src="https://covers.openlibrary.org/b/isbn/9780671027032-L.jpg" data-isbn="9780671027032" alt="How to Win Friends and Influence People" onerror="bookFallback(this,'How to Win Friends &amp; Influence People','Dale Carnegie')" />
+            <div class="book-overlay">
+              <div class="book-title-hover">How to Win Friends &amp; Influence People</div>
+              <div class="book-author-hover">Dale Carnegie</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PURSUITS -->
+    <p class="section-sub-label" style="margin-top:60px;">Sport &amp; Leisure</p>
+
+    <div class="pursuits-grid">
+
+      <div class="pursuit reveal">
+        <div class="pursuit-icon">
+          <!-- Padel Racket SVG -->
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="2" width="16" height="18" rx="8" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="6" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="1"/>
+            <line x1="6" y1="13" x2="22" y2="13" stroke="currentColor" stroke-width="1"/>
+            <line x1="10" y1="2" x2="10" y2="20" stroke="currentColor" stroke-width="1"/>
+            <line x1="14" y1="2" x2="14" y2="20" stroke="currentColor" stroke-width="1"/>
+            <line x1="18" y1="2" x2="18" y2="20" stroke="currentColor" stroke-width="1"/>
+            <line x1="14" y1="20" x2="14" y2="26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pursuit-text">
+          <div class="pursuit-name">Padel Tennis</div>
+          <p class="pursuit-desc">My sport of choice. Padel rewards lateral thinking and composure under pressure as much as technique. Fast-paced and social in equal measure.</p>
+        </div>
+      </div>
+
+      <div class="pursuit reveal reveal-delay-1">
+        <div class="pursuit-icon">
+          <!-- Tennis Racket SVG -->
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="11" cy="11" rx="8" ry="8" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="11" y1="3" x2="11" y2="19" stroke="currentColor" stroke-width="1"/>
+            <line x1="3" y1="11" x2="19" y2="11" stroke="currentColor" stroke-width="1"/>
+            <line x1="4.5" y1="6.5" x2="17.5" y2="15.5" stroke="currentColor" stroke-width="0.8"/>
+            <line x1="4.5" y1="15.5" x2="17.5" y2="6.5" stroke="currentColor" stroke-width="0.8"/>
+            <line x1="17" y1="17" x2="24" y2="24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pursuit-text">
+          <div class="pursuit-name">Tennis</div>
+          <p class="pursuit-desc">Alongside padel, tennis is a constant. The combination of footwork, tactical adjustment, and physical consistency keeps the competitive instinct sharp.</p>
+        </div>
+      </div>
+
+      <div class="pursuit reveal reveal-delay-2">
+        <div class="pursuit-icon">
+          <!-- Chess SVG -->
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="22" width="20" height="3" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="7" y="18" width="14" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="10" y="14" width="8" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="11" y="10" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="14" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="12" y1="6" x2="16" y2="6" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pursuit-text">
+          <div class="pursuit-name">Chess</div>
+          <p class="pursuit-desc">One of the cleaner tests of strategic thinking. The game rewards preparation, patience, and the willingness to calculate consequences further ahead than is comfortable.</p>
+        </div>
+      </div>
+
+      <div class="pursuit reveal reveal-delay-3">
+        <div class="pursuit-icon">
+          <!-- Book SVG -->
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 5C5 4 6 3 7 3H23V22H7C6 22 5 23 5 24V5Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M5 24C5 23 6 22 7 22H23V25H7C6 25 5 24.5 5 24Z" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="9" y1="8" x2="19" y2="8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <line x1="9" y1="11" x2="19" y2="11" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <line x1="9" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pursuit-text">
+          <div class="pursuit-name">Reading</div>
+          <p class="pursuit-desc">A large and growing collection. Financial history, biography, markets, and philosophy. A steady diet of primary sources alongside the books that put it all in context.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section reveal" id="contact" data-bg="parchment">
+    <p class="s-label">Contact</p>
+    <h2 class="s-title">Let's talk.</h2>
+    <div class="contact-inner">
+      <p class="contact-line">Open to private equity, investment, and advisory conversations. Based in London.</p>
+
+      <div class="contact-icons-row">
+        <!-- Email -->
+        <a href="mailto:patelshrey547@gmail.com" class="contact-icon-link" aria-label="Email">
+          <span class="contact-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 7l10 7 10-7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="contact-icon-label">patelshrey547@gmail.com</span>
+        </a>
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/shrey-patel-5a4296223" target="_blank" class="contact-icon-link" aria-label="LinkedIn">
+          <span class="contact-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7 10v7M7 7v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M11 17v-4c0-1.5 1-2 2-2s2 .5 2 2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M11 10v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="contact-icon-label">LinkedIn</span>
+        </a>
+      </div>
+
+      <div class="cv-download-block">
+        <div class="cv-download-text">
+          <p class="cv-download-title">Curriculum Vitae</p>
+          <p class="cv-download-sub">Investment &amp; Private Markets</p>
+        </div>
+        <a href="Shrey_Patel_CV_VC_IR.pdf" download class="btn btn-primary cv-download-btn">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13" style="margin-right:8px;vertical-align:middle;">
+            <path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Download CV
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Shrey Patel</div>
+    <div class="footer-right-group">
+      <a href="mailto:patelshrey547@gmail.com" class="footer-icon" aria-label="Email">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+          <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M2 6.5l8 5.5 8-5.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="https://www.linkedin.com/in/shrey-patel-5a4296223" target="_blank" class="footer-icon" aria-label="LinkedIn">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+          <rect x="2" y="2" width="16" height="16" rx="2.5" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M6 8.5v5M6 6v.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M9.5 13.5v-3c0-1.2.8-1.8 1.7-1.8.9 0 1.8.4 1.8 1.8v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M9.5 8.5v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <div class="footer-r">London &nbsp;&middot;&nbsp; &copy; 2026</div>
+    </div>
+  </footer>
+
+
+  <!-- FILE PREVIEW MODAL -->
+  <div id="file-modal" class="file-modal" onclick="if(event.target===this)closeFileModal()">
+    <div class="file-modal-box">
+      <div class="file-modal-head">
+        <div>
+          <span class="file-modal-type" id="fmType"></span>
+          <span class="file-modal-title" id="fmTitle"></span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-shrink:0">
+          <a id="fmDownload" href="#" download class="wfc-download" style="font-size:0.58rem;padding:8px 16px">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:12px;height:12px"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Download
+          </a>
+          <button class="file-modal-close" onclick="closeFileModal()">✕</button>
+        </div>
+      </div>
+      <iframe id="fmFrame" src="" class="file-modal-frame" allow="fullscreen"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // ── FILE PREVIEW MODAL ──────────────────────
+    function openFileModal(src, title, type, previewSrc) {
+      const preview = previewSrc || src;
+      document.getElementById('fmFrame').src = preview;
+      document.getElementById('fmTitle').textContent = title;
+      document.getElementById('fmType').textContent = (type || '') + ' · ';
+      document.getElementById('fmDownload').href = src;
+      document.getElementById('fmDownload').download = src.split('/').pop();
+      document.getElementById('file-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeFileModal() {
+      document.getElementById('file-modal').classList.remove('open');
+      setTimeout(() => { document.getElementById('fmFrame').src = ''; }, 300);
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFileModal(); });
+
+    // ── IMAGE FALLBACKS ──────────────────────────
+    function bookFallback(img, title, author) {
+      // Google Books JSONP fires on load; this is last-resort CSS placeholder
+      bookFallbackCSS(img, title, author);
+    }
+
+    // ── ALBUM COVER LOADING (iTunes Search API — CORS-safe, no key needed) ──
+    const albumData = [
+      { idx: 0, q: 'kind of blue miles davis',                  blur: false },
+      { idx: 1, q: 'duke ellington john coltrane 1962',         blur: false },
+      { idx: 2, q: 'chet baker sings',                          blur: false },
+      { idx: 3, q: 'diamond life sade',                         blur: false },
+      { idx: 4, q: 'rumours fleetwood mac',                     blur: false },
+      { idx: 5, q: 'travelling without moving jamiroquai',      blur: false },
+      { idx: 6, q: 'a love supreme john coltrane',              blur: false },
+      { idx: 7, q: 'thriller michael jackson',                  blur: false },
+    ];
+
+    async function loadAlbumCovers() {
+      await Promise.all(albumData.map(async (a) => {
+        try {
+          const url = `https://itunes.apple.com/search?term=${encodeURIComponent(a.q)}&media=music&entity=album&limit=3`;
+          const resp = await fetch(url);
+          if (!resp.ok) return;
+          const data = await resp.json();
+          const item = data.results?.[0];
+          if (!item?.artworkUrl100) return;
+          const coverUrl = item.artworkUrl100
+            .replace('100x100bb', '600x600bb')
+            .replace('100x100bb.jpg', '600x600bb.jpg');
+          const coverEl = document.querySelector(`[data-album="${a.idx}"]`);
+          if (!coverEl) return;
+          const probe = new Image();
+          probe.crossOrigin = 'anonymous';
+          probe.onload = () => {
+            coverEl.style.backgroundImage = `url('${coverUrl}')`;
+            if (a.blur) {
+              coverEl.style.filter = 'blur(9px)';
+              coverEl.style.transform = 'scale(1.2)';
+            }
+            coverEl.classList.add('loaded');
+          };
+          probe.src = coverUrl;
+        } catch(e) {}
+      }));
+    }
+
+    function bookFallbackCSS(img, title, author) {
+      const card = img.parentElement;
+      img.style.display = 'none';
+      const ph = document.createElement('div');
+      ph.className = 'book-placeholder';
+      ph.innerHTML = `<div class="bph-inner"><div class="bph-title">${title}</div><div class="bph-author">${author}</div></div>`;
+      card.insertBefore(ph, card.firstChild);
+    }
+
+    function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+    window.addEventListener('DOMContentLoaded', loadAlbumCovers);
+
+    // ── BOOK COVER LOADING ───────────────────────────────────────────────────
+    // Strategy: two-layer approach.
+    //   Layer 1 – <img src> already points at Open Library (direct img request,
+    //             works from file://, no CORS). Fires immediately on parse.
+    //   Layer 2 – Google Books JSONP (script-tag, also works from file://).
+    //             Fires on DOMContentLoaded. Upgrades each cover to a Google
+    //             Books thumbnail at zoom=5. If Google Books doesn't have the
+    //             book, the Open Library img stays. onerror handlers are NEVER
+    //             cleared so the CSS placeholder always fires as last resort.
+    //
+    // ISBN list must exactly mirror data-isbn attributes in the HTML.
+    var _gbISBNs = [
+      '9781939438027', // Richest Man in Babylon
+      '9781585424337', // Think and Grow Rich
+      '9780743200400', // One Up On Wall Street
+      '9780060555665', // The Intelligent Investor
+      '9780857197689', // The Psychology of Money
+      '9780374533557', // Thinking, Fast and Slow
+      '9780735211292', // Atomic Habits
+      '9781982134488', // Think Like a Monk
+      '9781476740058', // The 7 Habits of Highly Effective People
+      '9781591847816', // Ego Is the Enemy
+      '9781590302255', // The Art of War
+      '9780140280197', // The 48 Laws of Power
+      '9780671027032'  // How to Win Friends and Influence People
+    ];
+
+    window.processGBCovers = function(data) {
+      _gbISBNs.forEach(function(isbn) {
+        var info = data['ISBN:' + isbn];
+        if (!info || !info.thumbnail_url) return;
+        var url = info.thumbnail_url
+          .replace('zoom=1', 'zoom=5')
+          .replace(/&edge=curl/g, '')
+          .replace(/^http:\/\//, 'https://');
+        var img = document.querySelector('img[data-isbn="' + isbn + '"]');
+        if (!img) return;
+        var probe = new Image();
+        probe.onload = function() {
+          img.src = url;
+          // Do NOT clear img.onerror — keep the CSS-placeholder fallback live
+        };
+        // probe.onerror: do nothing; Open Library src (or CSS placeholder) stays
+        probe.src = url;
+      });
+      delete window.processGBCovers;
+      var s = document.getElementById('_gbScript');
+      if (s) s.remove();
+    };
+
+    function loadBookCoversGoogleBooks() {
+      var bibkeys = _gbISBNs.map(function(i){ return 'ISBN:' + i; }).join(',');
+      var s = document.createElement('script');
+      s.id = '_gbScript';
+      s.onerror = function() { delete window.processGBCovers; };
+      s.src = 'https://books.google.com/books?bibkeys=' +
+               encodeURIComponent(bibkeys) +
+               '&jscmd=viewapi&callback=processGBCovers';
+      document.head.appendChild(s);
+    }
+    window.addEventListener('DOMContentLoaded', loadBookCoversGoogleBooks);
+
+
+
+    // ── THEME SETUP ──────────────────────────────
+    const PALETTES = {
+      light: {
+        cream:     [245,240,230],
+        parchment: [237,229,207],
+        sand:      [231,221,202],
+        linen:     [241,235,223],
+        tobacco:   [226,216,196],
+        warm:      [235,226,210]
+      },
+      dark: {
+        cream:     [8,15,29],
+        parchment: [6,14,9],
+        sand:      [7,13,26],
+        linen:     [5,12,7],
+        tobacco:   [9,14,31],
+        warm:      [6,12,8]
+      }
+    };
+
+    function getAutoTheme() {
+      const h = new Date().getHours();
+      return (h >= 19 || h < 7) ? 'dark' : 'light';
+    }
+
+    const saved = localStorage.getItem('theme');
+    let currentTheme = saved || getAutoTheme();
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+    const toggle = document.getElementById('themeToggle');
+    toggle.textContent = currentTheme === 'dark' ? '☀' : '☾';
+
+    toggle.addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      localStorage.setItem('theme', currentTheme);
+      toggle.textContent = currentTheme === 'dark' ? '☀' : '☾';
+      updateBodyBg();
+    });
+
+    // ── SMOOTH SECTION COLOUR INTERPOLATION ──────
+    const bgSections = Array.from(document.querySelectorAll('[data-bg]'));
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function rgbOf(name) {
+      return PALETTES[currentTheme][name] || PALETTES[currentTheme].cream;
+    }
+
+    function updateBodyBg() {
+      const mid = window.innerHeight * 0.5;
+      let from = rgbOf('cream'), to = rgbOf('cream'), t = 0;
+
+      for (let i = 0; i < bgSections.length; i++) {
+        const rect = bgSections[i].getBoundingClientRect();
+        const next = bgSections[i + 1];
+
+        if (rect.top <= mid && rect.bottom > mid) {
+          from = rgbOf(bgSections[i].dataset.bg);
+          to   = next ? rgbOf(next.dataset.bg) : from;
+          // blend starts in the last 35% of the section
+          const progress = (mid - rect.top) / rect.height;
+          t = Math.max(0, Math.min(1, (progress - 0.65) / 0.35));
+          break;
+        }
+      }
+
+      const r = Math.round(lerp(from[0], to[0], t));
+      const g = Math.round(lerp(from[1], to[1], t));
+      const b = Math.round(lerp(from[2], to[2], t));
+      document.body.style.backgroundColor = `rgb(${r},${g},${b})`;
+    }
+
+    // ── SCROLL PROGRESS ──────────────────────────
+    const progressBar = document.getElementById('progress');
+    const navEl = document.getElementById('nav');
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      progressBar.style.width = (window.scrollY / (h.scrollHeight - h.clientHeight) * 100) + '%';
+      navEl.classList.toggle('scrolled', window.scrollY > 60);
+      updateBodyBg();
+    }, { passive: true });
+
+    updateBodyBg();
+
+    // ── SCROLL REVEAL ────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+  </script>
+
+</body>
+</html>
